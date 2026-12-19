@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 
 /**
  * The customer app's own update file. The app reads it to find its latest
@@ -71,9 +70,7 @@ function webAppFrom(apiBaseUrl: string | undefined) {
 }
 
 export async function getSiteConfig(): Promise<SiteConfig> {
-  "use cache";
-  cacheLife("hours");
-
+  // Runs once at build time (static export); the daily Pages rebuild keeps it fresh.
   try {
     const res = await fetch(CONFIG_URL);
     if (!res.ok) return FALLBACK;

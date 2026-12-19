@@ -15,6 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  ...(process.env.NEXT_PUBLIC_SITE_URL && { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL) }),
   title: "আলোকিত টেলিকম — ড্রাইভ অফার, রিচার্জ আর ওয়ালেট টপ-আপ",
   description:
     "সব সিমের ড্রাইভ অফার এক অ্যাপে। বিকাশ, নগদ, রকেট বা উপায়ে টাকা পাঠান, কয়েক সেকেন্ডে ব্যালেন্স যোগ। আলোকিত টেলিকম গ্রাহক অ্যাপ ডাউনলোড করুন।",
