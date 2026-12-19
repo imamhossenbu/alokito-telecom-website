@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import PageMotion from "@/components/PageMotion";
+import Faq, { type FaqItem } from "@/components/Faq";
+import SiteFooter from "@/components/SiteFooter";
 import ScreensCarousel, { type Screen } from "@/components/ScreensCarousel";
 import { getSiteConfig, toBanglaDigits } from "@/lib/app-config";
 
@@ -28,7 +30,7 @@ const FEATURES = [
     title: "অটো ব্যালেন্স যোগ",
     body: "টাকা পাঠিয়ে TrxID দিন — মানুষের অপেক্ষা ছাড়াই ওয়ালেটে ব্যালেন্স চলে আসে।",
   },
-  { title: "পিন আর OTP সুরক্ষা", body: "প্রতিটি কেনায় ৪-ডিজিট পিন, নতুন ফোনে লগইন করলে OTP।" },
+  { title: "পিন আর OTP সুরক্ষা", body: "প্রতিটি কেনায় পিন লাগে। রেজিস্ট্রেশন আর পিন ভুলে গেলে ইমেইলে OTP যায়।" },
   { title: "লাইভ অর্ডার স্ট্যাটাস", body: "অর্ডার কোথায় আছে সাথে সাথে দেখুন, ফেল হলে টাকা অটো ফেরত।" },
   { title: "পুরো স্টেটমেন্ট", body: "সব লেনদেন আর কেনা প্যাকের হিসাব এক জায়গায়।" },
   { title: "কম খরচে রিচার্জ", body: "১০০ টাকা রিচার্জে ওয়ালেট থেকে কাটবে মাত্র ৯৮ টাকা।" },
@@ -67,11 +69,53 @@ function Phone({ src, alt, className, preload }: { src: string; alt: string; cla
   );
 }
 
+const FAQ: FaqItem[] = [
+  {
+    q: "অ্যাপটা কি ফ্রি?",
+    a: "হ্যাঁ। অ্যাপ ডাউনলোড আর অ্যাকাউন্ট খোলা একদম ফ্রি। শুধু যে অফার বা রিচার্জ কিনবেন, তার দাম ওয়ালেট থেকে কাটা হয়।",
+  },
+  {
+    q: "ওয়ালেটে টাকা যোগ করব কীভাবে?",
+    a: "অ্যাপের “অ্যাড মানি”-তে বিকাশ, নগদ, রকেট বা উপায় বেছে নিন। দেখানো নম্বরে Send Money করুন, তারপর টাকার পরিমাণ আর মেসেজে পাওয়া TrxID দিন। সর্বনিম্ন ২০ টাকা।",
+  },
+  {
+    q: "টাকা পাঠানোর কতক্ষণ পর ব্যালেন্সে আসে?",
+    a: "আপনার দেওয়া TrxID আর টাকার পরিমাণ পেমেন্টের মেসেজের সাথে মিলে গেলেই ব্যালেন্স নিজে থেকে যোগ হয়ে যায়। মেসেজ পৌঁছাতে দেরি হলে কিছুক্ষণ “যাচাই চলছে” দেখাবে। টাকার পরিমাণ ঠিক যত পাঠিয়েছেন ততই লিখবেন।",
+  },
+  {
+    q: "ভুল TrxID দিলে কী হবে?",
+    a: "ভুল TrxID কোনো পেমেন্টের সাথে মিলবে না, তাই রিকোয়েস্টটা “যাচাই চলছে” অবস্থায় থেকে যাবে। এমন হলে সাপোর্টে যোগাযোগ করুন। একটা TrxID একবারের বেশি ব্যবহার করা যায় না।",
+  },
+  {
+    q: "অফার কেনার পর কখন চালু হয়?",
+    a: "অর্ডার করলেই সেটা আমাদের টিমের কাছে চলে যায়, তারা অফার চালু করে অর্ডার Complete করে দেয়। অর্ডার কোন অবস্থায় আছে, অ্যাপের “অর্ডার” পাতায় সাথে সাথে দেখতে পাবেন। রাতে আর নামাজের সময় সেবা কিছুক্ষণ বন্ধ থাকতে পারে, তখন অ্যাপে নোটিশ দেখাবে।",
+  },
+  {
+    q: "অর্ডার ফেল হলে টাকা কি ফেরত পাব?",
+    a: "হ্যাঁ। অর্ডার ফেল বা বাতিল হলে পুরো টাকা নিজে থেকেই ওয়ালেটে ফেরত আসে, আর অ্যাপে নোটিফিকেশন পাবেন।",
+  },
+  {
+    q: "রিচার্জে ওয়ালেট থেকে কত টাকা কাটে?",
+    a: "এখন প্রতি ১০০ টাকা রিচার্জে ২ টাকা কম কাটে, মানে ১০০ টাকা রিচার্জে ৯৮ টাকা। রিচার্জ নিশ্চিত করার আগে অ্যাপেই ঠিক কত কাটবে দেখিয়ে দেয়।",
+  },
+  {
+    q: "ওয়ালেটের টাকা কি তুলে নেওয়া যায়?",
+    a: "না। ওয়ালেটের ব্যালেন্স শুধু অ্যাপের ভেতরে অফার আর রিচার্জ কেনার জন্য। তাই যতটুকু দরকার ততটুকুই যোগ করুন।",
+  },
+  {
+    q: "পিন ভুলে গেলে কী করব?",
+    a: "লগইন পাতায় “পিন ভুলে গেছেন?” চাপুন। আপনার ইমেইলে একটা OTP যাবে, সেটা দিয়ে নতুন পিন সেট করুন।",
+  },
+  {
+    q: "iPhone বা কম্পিউটারে চালানো যায়?",
+    a: "হ্যাঁ। ওয়েব অ্যাপ খুলে একই অ্যাকাউন্টে লগইন করুন, সব কাজ ব্রাউজার থেকেই করা যায়।",
+  },
+];
+
 export default async function Home() {
-  const { customer, support, webAppUrl } = await getSiteConfig();
+  const { customer, webAppUrl } = await getSiteConfig();
   const version = toBanglaDigits(customer.version);
   const size = toBanglaDigits(customer.sizeMb);
-  const phoneBn = toBanglaDigits(support.phone);
 
   return (
     <>
@@ -192,6 +236,14 @@ export default async function Home() {
           <ScreensCarousel screens={SCREENS} />
         </section>
 
+        {/* FAQ */}
+        <section id="faq" className="mx-auto max-w-[1160px] scroll-mt-24 px-5 pt-24 md:px-8 md:pt-28">
+          <h2 data-reveal className="text-center text-[30px] font-bold text-white md:text-[40px]">
+            সাধারণ প্রশ্নোত্তর
+          </h2>
+          <Faq items={FAQ} />
+        </section>
+
         {/* Download */}
         <section id="download" className="mx-auto max-w-[1160px] scroll-mt-24 px-5 pt-24 md:px-8 md:pt-28">
           <div data-pop className="flex flex-col items-center gap-5 rounded-[28px] bg-brand px-6 py-12 text-center text-brand-deep md:px-10 md:py-16">
@@ -224,25 +276,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer id="help" className="mx-auto max-w-[1160px] scroll-mt-24 px-5 pt-16 pb-12 md:px-8 md:pt-20">
-        {/* No reveal here: at the very bottom the footer never crosses the reveal line. */}
-        <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-          <div className="grid w-full grid-cols-3 gap-3 md:order-2 md:flex md:w-auto md:gap-6">
-            <a href={`tel:${support.phone}`} className="rounded-xl border border-line bg-panel px-2 py-3 text-center font-semibold text-brand-soft transition-colors hover:border-brand/60 md:border-0 md:bg-transparent md:p-0">
-              <span className="md:hidden">কল করুন</span>
-              <span className="hidden md:inline">হেল্পলাইন {phoneBn}</span>
-            </a>
-            <a href={`https://wa.me/${support.whatsapp}`} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-line bg-panel px-2 py-3 text-center font-semibold text-brand-soft transition-colors hover:border-brand/60 md:border-0 md:bg-transparent md:p-0">
-              WhatsApp
-            </a>
-            <a href={`https://t.me/${support.telegram}`} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-line bg-panel px-2 py-3 text-center font-semibold text-brand-soft transition-colors hover:border-brand/60 md:border-0 md:bg-transparent md:p-0">
-              Telegram
-            </a>
-          </div>
-          <p className="text-sm text-muted md:hidden">হেল্পলাইন {phoneBn}</p>
-          <p className="text-sm text-slate-500 md:order-1 md:text-[15px]">© ২০২৬ আলোকিত টেলিকম</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
