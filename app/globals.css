@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #07110d;
+  --color-panel: #0b1a14;
+  --color-line: #16261f;
+  --color-line-strong: #1f2e29;
+  --color-phone: #111b18;
+  --color-brand: #22c55e;
+  --color-brand-soft: #4ade80;
+  --color-brand-pale: #86efac;
+  --color-brand-deep: #052e16;
+  --color-muted: #94a3b8;
+  --font-sans: var(--font-hind), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-hind), ui-sans-serif, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lenis drives scrolling; these are its recommended base rules. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-brand-deep);
+}
+
+/* The phone slider moves by swipe; a scrollbar would only add noise. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft green light behind the hero phones. */
+.hero-glow {
+  background:
+    radial-gradient(55% 45% at 50% 75%, rgba(34, 197, 94, 0.18), transparent 70%),
+    radial-gradient(35% 25% at 50% 100%, rgba(74, 222, 128, 0.14), transparent 70%);
+}
+
+/* Scroll-reveal targets start hidden only when the head script has marked
+   the page for motion; without JS or with Reduce Motion they just show. */
+.js-motion [data-reveal],
+.js-motion [data-hero],
+.js-motion [data-phone] {
+  opacity: 0;
 }
